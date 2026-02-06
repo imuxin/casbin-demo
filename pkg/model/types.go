@@ -52,3 +52,24 @@ type ScopeRelation struct {
 	ParentScope string `gorm:"primaryKey"`
 	ChildScope  string `gorm:"primaryKey"`
 }
+
+// Resource ...
+type Resource struct {
+	ID uint `gorm:"primaryKey"`
+	// The requirement says "Deleting resource after cascade delete resource binding relative data".
+	// In the existing RolePermission, we have ResourceType and ResourceName.
+	// If the user treats "Resource" as a concrete thing, maybe it is (Type, Name) tuple?
+	// Or maybe just a registry of Resource Names?
+	// "Manage resource list. Create and delete resources."
+	// Let's assume a Resource Logic Entity defined by Type and Name?
+	// Or maybe just a simple ID/Name for now?
+	// The user request says: "Resource Menu -> Manage Resource List. Create/Delete. Cascade delete bindings."
+	// Binding is likely RolePermission.
+	// RolePermission has `ResourceType` and `ResourceName`.
+	// Let's define Resource as just that tuple, or a single string key?
+	// Let's go with Type + Name to match RolePermission.
+	// User request: "Database Resource table no longer needs Name, only Type and supported actions."
+	// Changing Resource to be a ResourceType definition.
+	Type    string `gorm:"unique;not null"` // e.g. "k8s/Pod"
+	Actions string `gorm:"not null"`        // e.g. "read|write|delete"
+}
