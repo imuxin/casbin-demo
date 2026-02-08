@@ -48,6 +48,7 @@ func main() {
 	// Users
 	mux.HandleFunc("GET /api/users", handleListUsers)
 	mux.HandleFunc("POST /api/users", handleCreateUser)
+	mux.HandleFunc("PUT /api/users/{id}", handleUpdateUser)
 	mux.HandleFunc("DELETE /api/users/{id}", handleDeleteUser)
 	mux.HandleFunc("POST /api/users/{id}/groups", handleAddUserGroup)
 	mux.HandleFunc("DELETE /api/users/{id}/groups/{groupId}", handleRemoveUserGroup)
@@ -57,6 +58,7 @@ func main() {
 	// Groups
 	mux.HandleFunc("GET /api/groups", handleListGroups)
 	mux.HandleFunc("POST /api/groups", handleCreateGroup)
+	mux.HandleFunc("PUT /api/groups/{id}", handleUpdateGroup)
 	mux.HandleFunc("DELETE /api/groups/{id}", handleDeleteGroup)
 	mux.HandleFunc("POST /api/groups/{id}/users", handleAddGroupUser)
 	mux.HandleFunc("DELETE /api/groups/{id}/users/{userId}", handleRemoveGroupUser)
@@ -66,11 +68,13 @@ func main() {
 	// Resources
 	mux.HandleFunc("GET /api/resources", handleListResources)
 	mux.HandleFunc("POST /api/resources", handleCreateResource)
+	mux.HandleFunc("PUT /api/resources/{id}", handleUpdateResource)
 	mux.HandleFunc("DELETE /api/resources/{id}", handleDeleteResource)
 
 	// Roles
 	mux.HandleFunc("GET /api/roles", handleListRoles)
 	mux.HandleFunc("POST /api/roles", handleCreateRole)
+	mux.HandleFunc("PUT /api/roles/{id}", handleUpdateRole)
 	mux.HandleFunc("DELETE /api/roles/{id}", handleDeleteRole)
 	// Role Permissions
 	mux.HandleFunc("GET /api/roles/{id}/permissions", handleListRolePermissions)

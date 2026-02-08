@@ -2,14 +2,17 @@ package model
 
 // User ...
 type User struct {
-	ID       uint   `gorm:"primaryKey"`
-	Username string `gorm:"unique;not null"`
+	ID       uint    `gorm:"primaryKey"`
+	Username string  `gorm:"unique;not null"`
+	Groups   []Group `gorm:"many2many:user_groups;"`
+	Roles    []Role  `gorm:"many2many:user_roles;"`
 }
 
 // Role ...
 type Role struct {
-	ID   uint   `gorm:"primaryKey"`
-	Name string `gorm:"unique;not null"`
+	ID          uint   `gorm:"primaryKey"`
+	Name        string `gorm:"unique;not null"`
+	Description string
 }
 
 // RolePermission ...
@@ -31,8 +34,11 @@ type UserRole struct {
 
 // Group ...
 type Group struct {
-	ID   uint   `gorm:"primaryKey"`
-	Name string `gorm:"unique;not null"`
+	ID          uint   `gorm:"primaryKey"`
+	Name        string `gorm:"unique;not null"`
+	Description string
+	Users       []User `gorm:"many2many:user_groups;"`
+	Roles       []Role `gorm:"many2many:group_roles;"`
 }
 
 // UserGroup User -> Group
@@ -70,6 +76,7 @@ type Resource struct {
 	// Let's go with Type + Name to match RolePermission.
 	// User request: "Database Resource table no longer needs Name, only Type and supported actions."
 	// Changing Resource to be a ResourceType definition.
-	Type    string `gorm:"unique;not null"` // e.g. "k8s/Pod"
+	Type    string `gorm:"unique;not null"` // e.g. "k8s"
+	Name    string `gorm:"not null"`        // e.g. "Pod"
 	Actions string `gorm:"not null"`        // e.g. "read|write|delete"
 }

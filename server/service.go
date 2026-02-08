@@ -9,12 +9,16 @@ import (
 
 func listUsers() ([]model.User, error) {
 	var users []model.User
-	result := db.Find(&users)
+	result := db.Preload("Groups").Preload("Roles").Find(&users)
 	return users, result.Error
 }
 
 func createUser(u *model.User) error {
 	return db.Create(u).Error
+}
+
+func updateUser(u *model.User) error {
+	return db.Model(u).Updates(u).Error
 }
 
 func deleteUser(id uint) error {
@@ -58,12 +62,16 @@ func removeUserRole(userID, roleID uint) error {
 
 func listGroups() ([]model.Group, error) {
 	var groups []model.Group
-	result := db.Find(&groups)
+	result := db.Preload("Users").Preload("Roles").Find(&groups)
 	return groups, result.Error
 }
 
 func createGroup(g *model.Group) error {
 	return db.Create(g).Error
+}
+
+func updateGroup(g *model.Group) error {
+	return db.Model(g).Updates(g).Error
 }
 
 func deleteGroup(id uint) error {
@@ -102,6 +110,10 @@ func listRoles() ([]model.Role, error) {
 
 func createRole(r *model.Role) error {
 	return db.Create(r).Error
+}
+
+func updateRole(r *model.Role) error {
+	return db.Model(r).Updates(r).Error
 }
 
 func deleteRole(id uint) error {
@@ -153,6 +165,10 @@ func listResources() ([]model.Resource, error) {
 
 func createResource(r *model.Resource) error {
 	return db.Create(r).Error
+}
+
+func updateResource(r *model.Resource) error {
+	return db.Model(r).Updates(r).Error
 }
 
 func deleteResource(id uint) error {

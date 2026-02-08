@@ -32,6 +32,24 @@ func handleCreateUser(w http.ResponseWriter, r *http.Request) {
 	jsonResponse(w, u)
 }
 
+func handleUpdateUser(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, _ := strconv.Atoi(idStr)
+
+	var u model.User
+	if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
+		errorResponse(w, http.StatusBadRequest, "Invalid request body")
+		return
+	}
+	u.ID = uint(id)
+
+	if err := updateUser(&u); err != nil {
+		errorResponse(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	jsonResponse(w, u)
+}
+
 func handleDeleteUser(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, _ := strconv.Atoi(idStr)
@@ -126,6 +144,24 @@ func handleCreateGroup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := createGroup(&g); err != nil {
+		errorResponse(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	jsonResponse(w, g)
+}
+
+func handleUpdateGroup(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, _ := strconv.Atoi(idStr)
+
+	var g model.Group
+	if err := json.NewDecoder(r.Body).Decode(&g); err != nil {
+		errorResponse(w, http.StatusBadRequest, "Invalid body")
+		return
+	}
+	g.ID = uint(id)
+
+	if err := updateGroup(&g); err != nil {
 		errorResponse(w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -231,6 +267,24 @@ func handleCreateRole(w http.ResponseWriter, r *http.Request) {
 	jsonResponse(w, role)
 }
 
+func handleUpdateRole(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, _ := strconv.Atoi(idStr)
+
+	var role model.Role
+	if err := json.NewDecoder(r.Body).Decode(&role); err != nil {
+		errorResponse(w, http.StatusBadRequest, "Body error")
+		return
+	}
+	role.ID = uint(id)
+
+	if err := updateRole(&role); err != nil {
+		errorResponse(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	jsonResponse(w, role)
+}
+
 func handleDeleteRole(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, _ := strconv.Atoi(idStr)
@@ -318,6 +372,24 @@ func handleCreateResource(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := createResource(&res); err != nil {
+		errorResponse(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	jsonResponse(w, res)
+}
+
+func handleUpdateResource(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, _ := strconv.Atoi(idStr)
+
+	var res model.Resource
+	if err := json.NewDecoder(r.Body).Decode(&res); err != nil {
+		errorResponse(w, http.StatusBadRequest, "Body error")
+		return
+	}
+	res.ID = uint(id)
+
+	if err := updateResource(&res); err != nil {
 		errorResponse(w, http.StatusInternalServerError, err.Error())
 		return
 	}
